@@ -1,0 +1,25 @@
+{
+  "projects": {
+    "default": "giravi-dev",
+    "dev": "giravi-dev",
+    "staging": "giravi-staging",
+    "prod": "giravi-prod"
+  },
+  "targets": {
+    "giravi-dev": {
+      "hosting": {
+        "web": [
+          "giravi-dev-web"
+        ]
+      }
+    },
+    "giravi-prod": {
+      "hosting": {
+        "web": [
+          "giravi-prod-web"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

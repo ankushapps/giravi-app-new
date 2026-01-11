@@ -1,0 +1,221 @@
+{
+  "customers": {
+    "customer-1": {
+      "id": "customer-1",
+      "tenantId": "tenant-1",
+      "firstName": "Rajesh",
+      "lastName": "Kumar",
+      "address": "123 MG Road, Bangalore, Karnataka 560001",
+      "mobile": "9876543210",
+      "email": "rajesh.kumar@example.com",
+      "createdAt": {
+        "_seconds": 1703097600,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1703097600,
+        "_nanoseconds": 0
+      }
+    },
+    "customer-2": {
+      "id": "customer-2",
+      "tenantId": "tenant-1",
+      "firstName": "Priya",
+      "middleName": "Devi",
+      "lastName": "Sharma",
+      "address": "456 Brigade Road, Bangalore, Karnataka 560025",
+      "mobile": "9876543211",
+      "alternateNumber": "9876543212",
+      "email": "priya.sharma@example.com",
+      "note": "Regular customer, good payment history",
+      "createdAt": {
+        "_seconds": 1703184000,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1703184000,
+        "_nanoseconds": 0
+      }
+    },
+    "customer-3": {
+      "id": "customer-3",
+      "tenantId": "tenant-2",
+      "firstName": "Amit",
+      "lastName": "Patel",
+      "address": "789 Commercial Street, Mumbai, Maharashtra 400001",
+      "mobile": "9876543213",
+      "email": "amit.patel@example.com",
+      "createdAt": {
+        "_seconds": 1703270400,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1703270400,
+        "_nanoseconds": 0
+      }
+    }
+  },
+  "loans": {
+    "loan-1": {
+      "id": "loan-1",
+      "tenantId": "tenant-1",
+      "customerId": "customer-1",
+      "loanDate": {
+        "_seconds": 1703097600,
+        "_nanoseconds": 0
+      },
+      "tenureType": "months",
+      "tenure": 12,
+      "interestCalculationType": "monthly",
+      "interestRate": 2.5,
+      "interestType": "simple",
+      "loanAmount": 50000,
+      "items": [
+        {
+          "itemName": "Gold Chain",
+          "itemType": "Jewelry",
+          "itemWorth": 55000,
+          "netWeight": 25.5,
+          "grossWeight": 26.0,
+          "imageUrl": "https://example.com/images/gold-chain-1.jpg"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "txn-1",
+          "tenantId": "tenant-1",
+          "transactionType": "loan creation",
+          "date": {
+            "_seconds": 1703097600,
+            "_nanoseconds": 0
+          },
+          "amount": 50000,
+          "paidBy": "cash",
+          "note": "Initial loan creation transaction"
+        },
+        {
+          "id": "txn-2",
+          "tenantId": "tenant-1",
+          "transactionType": "interest payment",
+          "date": {
+            "_seconds": 1705776000,
+            "_nanoseconds": 0
+          },
+          "amount": 1250,
+          "paidBy": "UPI",
+          "note": "Monthly interest payment for January"
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1703097600,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1705776000,
+        "_nanoseconds": 0
+      }
+    },
+    "loan-2": {
+      "id": "loan-2",
+      "tenantId": "tenant-1",
+      "customerId": "customer-2",
+      "loanDate": {
+        "_seconds": 1703184000,
+        "_nanoseconds": 0
+      },
+      "tenureType": "months",
+      "tenure": 6,
+      "interestCalculationType": "monthly",
+      "interestRate": 3.0,
+      "interestType": "simple",
+      "loanAmount": 25000,
+      "items": [
+        {
+          "itemName": "Gold Earrings",
+          "itemType": "Jewelry",
+          "itemWorth": 28000,
+          "netWeight": 12.5,
+          "grossWeight": 13.0,
+          "imageUrl": "https://example.com/images/gold-earrings-1.jpg"
+        },
+        {
+          "itemName": "Silver Bracelet",
+          "itemType": "Jewelry",
+          "itemWorth": 5000,
+          "netWeight": 45.0,
+          "grossWeight": 46.0,
+          "imageUrl": "https://example.com/images/silver-bracelet-1.jpg"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "txn-3",
+          "tenantId": "tenant-1",
+          "transactionType": "loan creation",
+          "date": {
+            "_seconds": 1703184000,
+            "_nanoseconds": 0
+          },
+          "amount": 25000,
+          "paidBy": "cash",
+          "note": "Initial loan creation transaction"
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1703184000,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1703184000,
+        "_nanoseconds": 0
+      }
+    },
+    "loan-3": {
+      "id": "loan-3",
+      "tenantId": "tenant-2",
+      "customerId": "customer-3",
+      "loanDate": {
+        "_seconds": 1703270400,
+        "_nanoseconds": 0
+      },
+      "tenureType": "days",
+      "tenure": 90,
+      "interestCalculationType": "daywise",
+      "interestRate": 0.1,
+      "interestType": "simple",
+      "loanAmount": 75000,
+      "items": [
+        {
+          "itemName": "Diamond Ring",
+          "itemType": "Jewelry",
+          "itemWorth": 85000,
+          "netWeight": 5.2,
+          "grossWeight": 5.5,
+          "imageUrl": "https://example.com/images/diamond-ring-1.jpg"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "txn-4",
+          "tenantId": "tenant-2",
+          "transactionType": "loan creation",
+          "date": {
+            "_seconds": 1703270400,
+            "_nanoseconds": 0
+          },
+          "amount": 75000,
+          "paidBy": "cash",
+          "note": "Initial loan creation transaction"
+        }
+      ],
+      "createdAt": {
+        "_seconds": 1703270400,
+        "_nanoseconds": 0
+      },
+      "updatedAt": {
+        "_seconds": 1703270400,
+        "_nanoseconds": 0
+      }
+    }
+  }
+}

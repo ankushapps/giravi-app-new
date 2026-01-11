@@ -1,0 +1,82 @@
+{
+  "name": "giravi-app",
+  "version": "1.0.0",
+  "description": "Giravi Loan Management Application - Monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:functions": "npm run build --workspace=apps/functions",
+    "build:web": "npm run build --workspace=apps/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:functions": "npm run test --workspace=apps/functions",
+    "test:web": "npm run test --workspace=apps/web",
+    "test:integration": "npm run test:integration --workspace=apps/functions",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "lint:functions": "npm run lint --workspace=apps/functions",
+    "lint:web": "npm run lint --workspace=apps/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "type-check": "tsc --noEmit",
+    "type-check:functions": "npm run type-check --workspace=apps/functions",
+    "type-check:web": "npm run type-check --workspace=apps/web",
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:functions": "npm run dev --workspace=apps/functions",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "clean": "npm run clean --workspaces --if-present && rimraf dist lib build",
+    "clean:functions": "npm run clean --workspace=apps/functions",
+    "clean:web": "npm run clean --workspace=apps/web",
+    "emulators:start": "firebase emulators:start --project giravi-prod",
+    "emulators:debug": "firebase emulators:start --project giravi-prod --inspect-functions",
+    "emulators:seed": "node emulator-seed/seed-script.js",
+    "emulators:dev": "concurrently \"npm run emulators:start\" \"npm run dev:functions\"",
+    "emulators:test": "concurrently \"npm run emulators:start\" \"wait-on http://localhost:4000 && npm run test:integration\"",
+    "deploy": "npm run build && firebase deploy --project giravi-prod",
+    "deploy:functions": "npm run build:functions && firebase deploy --only functions --project giravi-prod",
+    "deploy:hosting": "npm run build:web && firebase deploy --only hosting --project giravi-prod",
+    "deploy:dev": "npm run build && firebase deploy --project giravi-prod",
+    "setup": "npm install && npm run build",
+    "setup:dev": "npm install && npm run emulators:seed",
+    "validate": "npm run type-check && npm run lint && npm run format:check",
+    "validate:fix": "npm run type-check && npm run lint:fix && npm run format",
+    "precommit": "npm run validate",
+    "postinstall": "echo '✅ Monorepo setup complete. Run npm run setup:dev to initialize development environment.'",
+    "workspace:add": "echo 'Usage: npm run workspace:add <workspace-name>' && echo 'Creates a new workspace in apps/<workspace-name>'",
+    "workspace:remove": "echo 'Usage: npm run workspace:remove <workspace-name>' && echo 'Removes workspace from apps/<workspace-name>'"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-prettier": "^5.0.0",
+    "firebase-admin": "^12.1.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.0.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/giravi-app.git"
+  },
+  "keywords": [
+    "loan-management",
+    "firebase",
+    "nodejs",
+    "typescript",
+    "monorepo"
+  ],
+  "author": "Your Organization",
+  "license": "MIT"
+}
