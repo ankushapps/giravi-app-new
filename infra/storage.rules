@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to get tenant ID from user
+    function getTenantId() {
+      return request.auth.uid;
+    }
+    
+    // Customer documents - tenant-based access control
+    match /customers/{tenantId}/{allPaths=**} {
+      allow read, write: if isAuthenticated() && getTenantId() == tenantId;
+    }
+    
+    // Loan documents - tenant-based access control
+    match /loans/{tenantId}/{allPaths=**} {
+      allow read, write: if isAuthenticated() && getTenantId() == tenantId;
+    }
+    
+    // Legacy paths for existing data (to be migrated)
+    match /customers/{customerId}/{allPaths=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    match /loans/{loanId}/{allPaths=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

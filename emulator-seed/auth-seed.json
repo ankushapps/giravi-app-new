@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "localId": "tenant-1",
+      "email": "business1@giravi.com",
+      "emailVerified": true,
+      "passwordHash": "fakeHash1",
+      "salt": "fakeSalt1",
+      "displayName": "Giravi Business 1",
+      "photoUrl": "",
+      "createdAt": "2023-12-20T12:00:00.000Z",
+      "lastLoginAt": "2024-01-15T10:30:00.000Z",
+      "customClaims": {
+        "role": "business_owner",
+        "businessName": "Giravi Loans Bangalore",
+        "tenantId": "tenant-1"
+      }
+    },
+    {
+      "localId": "tenant-2",
+      "email": "business2@giravi.com",
+      "emailVerified": true,
+      "passwordHash": "fakeHash2",
+      "salt": "fakeSalt2",
+      "displayName": "Giravi Business 2",
+      "photoUrl": "",
+      "createdAt": "2023-12-22T14:00:00.000Z",
+      "lastLoginAt": "2024-01-16T09:15:00.000Z",
+      "customClaims": {
+        "role": "business_owner",
+        "businessName": "Giravi Loans Mumbai",
+        "tenantId": "tenant-2"
+      }
+    },
+    {
+      "localId": "admin-user",
+      "email": "admin@giravi.com",
+      "emailVerified": true,
+      "passwordHash": "fakeHashAdmin",
+      "salt": "fakeSaltAdmin",
+      "displayName": "Giravi Admin",
+      "photoUrl": "",
+      "createdAt": "2023-12-15T10:00:00.000Z",
+      "lastLoginAt": "2024-01-16T11:00:00.000Z",
+      "customClaims": {
+        "role": "admin",
+        "permissions": ["read_all", "write_all", "manage_tenants"]
+      }
+    }
+  ]
+}
